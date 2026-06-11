@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Уроки по ИИ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            AI Project Academy
+        </div>
+
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="lessons.html">Уроки</a>
+            <a href="test.html">Тест</a>
+        </nav>
+
+    </header>
+
+    <section class="features">
+
+        <h2>Видеоуроки</h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Что такое искусственный интеллект?</h3>
+
+                <iframe width="100%" height="250" src="https://www.youtube.com/embed/ad79nYk2keg"
+                    title="YouTube video player" allowfullscreen>
+                </iframe>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Как использовать ChatGPT?</h3>
+
+                <iframe width="100%" height="250" src="https://www.youtube.com/embed/T9m0gK4Jv6Q"
+                    title="YouTube video player" allowfullscreen>
+                </iframe>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="about">
+
+        <div class="container">
+
+            <h2>Краткий конспект</h2>
+
+            <p>
+                Искусственный интеллект — это технология,
+                которая позволяет компьютерам выполнять задачи,
+                обычно требующие человеческого мышления.
+
+                Современные ИИ-системы помогают писать код,
+                создавать изображения, анализировать данные
+                и автоматизировать процессы разработки.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="features">
+
+        <h2>AI-Помощник</h2>
+
+        <div class="card" style="max-width:800px;margin:auto;">
+
+            <input type="text" id="userInput" placeholder="Задайте вопрос про ИИ..." style="
+width:100%;
+padding:15px;
+margin-bottom:15px;
+font-size:18px;
+">
+
+            <button onclick="askAI()" class="btn">
+                Спросить
+            </button>
+
+            <div id="answer" style="
+margin-top:20px;
+font-size:20px;
+font-weight:500;
+">
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        <p>
+            © 2026 AI Project Academy
+        </p>
+
+    </footer>
+
+    <script src="chatbot.js"></script>
+
+</body>
+
+</html>

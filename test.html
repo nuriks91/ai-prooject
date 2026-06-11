@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Тест по ИИ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .quiz-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .1);
+        }
+
+        .question {
+            margin-bottom: 35px;
+        }
+
+        .question h3 {
+            margin-bottom: 15px;
+            color: #c62828;
+        }
+
+        label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+
+        .progress {
+            width: 100%;
+            height: 25px;
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #c62828;
+            transition: .5s;
+        }
+
+        .result {
+            margin-top: 30px;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .certificate {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+            border: 3px solid #c62828;
+            border-radius: 15px;
+            text-align: center;
+            background: #fafafa;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            AI Project Academy
+        </div>
+
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="lessons.html">Уроки</a>
+            <a href="test.html">Тест</a>
+        </nav>
+
+    </header>
+
+    <div class="quiz-container">
+
+        <h1 style="text-align:center;margin-bottom:30px;">
+            Итоговый тест по искусственному интеллекту
+        </h1>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <form id="quizForm">
+
+            <div class="question">
+                <h3>1. Что означает AI?</h3>
+                <label><input type="radio" name="q1" value="1"> Artificial Intelligence</label>
+                <label><input type="radio" name="q1" value="0"> Automatic Internet</label>
+            </div>
+
+            <div class="question">
+                <h3>2. Кто создал ChatGPT?</h3>
+                <label><input type="radio" name="q2" value="1"> OpenAI</label>
+                <label><input type="radio" name="q2" value="0"> Google Maps</label>
+            </div>
+
+            <div class="question">
+                <h3>3. Какой язык часто используется для ИИ?</h3>
+                <label><input type="radio" name="q3" value="1"> Python</label>
+                <label><input type="radio" name="q3" value="0"> HTML</label>
+            </div>
+
+            <div class="question">
+                <h3>4. Что такое нейросеть?</h3>
+                <label><input type="radio" name="q4" value="1"> Модель машинного обучения</label>
+                <label><input type="radio" name="q4" value="0"> Браузер</label>
+            </div>
+
+            <div class="question">
+                <h3>5. GitHub Copilot нужен для:</h3>
+                <label><input type="radio" name="q5" value="1"> Генерации кода</label>
+                <label><input type="radio" name="q5" value="0"> Просмотра фильмов</label>
+            </div>
+
+            <div class="question">
+                <h3>6. ИИ может:</h3>
+                <label><input type="radio" name="q6" value="1"> Анализировать данные</label>
+                <label><input type="radio" name="q6" value="0"> Только печатать текст</label>
+            </div>
+
+            <div class="question">
+                <h3>7. Midjourney используется для:</h3>
+                <label><input type="radio" name="q7" value="1"> Создания изображений</label>
+                <label><input type="radio" name="q7" value="0"> Создания браузеров</label>
+            </div>
+
+            <div class="question">
+                <h3>8. Что такое промпт?</h3>
+                <label><input type="radio" name="q8" value="1"> Запрос к ИИ</label>
+                <label><input type="radio" name="q8" value="0"> Антивирус</label>
+            </div>
+
+            <div class="question">
+                <h3>9. ИИ помогает:</h3>
+                <label><input type="radio" name="q9" value="1"> Автоматизировать задачи</label>
+                <label><input type="radio" name="q9" value="0"> Только играть</label>
+            </div>
+
+            <div class="question">
+                <h3>10. ChatGPT может:</h3>
+                <label><input type="radio" name="q10" value="1"> Генерировать код и тексты</label>
+                <label><input type="radio" name="q10" value="0"> Собирать компьютер</label>
+            </div>
+
+            <button type="button" class="btn" onclick="checkTest()">
+                Завершить тест
+            </button>
+
+        </form>
+
+        <div class="result" id="result"></div>
+
+        <div class="certificate" id="certificate">
+
+            <h2>СЕРТИФИКАТ</h2>
+
+            <p>
+                Поздравляем!
+            </p>
+
+            <p>
+                Вы успешно прошли курс
+                «Применение ИИ для написания проектов»
+            </p>
+
+            <h3 id="certScore"></h3>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 AI Project Academy</p>
+    </footer>
+
+    <script src="test.js"></script>
+
+</body>
+
+</html>
